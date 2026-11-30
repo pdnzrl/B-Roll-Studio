@@ -1,0 +1,22 @@
+﻿# build artifacts que NAO precisam no repo (o app pronto fica em app/BrollStudio)
+build/
+buildweb/
+dist/
+distweb/
+distcheck/
+distdbg/
+distf/
+distc2/
+buildc2/
+buildcheck/
+buildf/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+*.tmp
+.env
+# caches
+*.pyc
