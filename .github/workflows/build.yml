@@ -1,0 +1,16 @@
+﻿name: build
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+      - run: pip install -r source/requirements.txt pyinstaller
+      - run: python -m PyInstaller source/app_webview.py --name BrollStudio --onedir --noconsole --noconfirm --add-data "source/webapp;web" --hidden-import=webview --hidden-import=yt_dlp --hidden-import=ddgs --hidden-import=PIL
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BrollStudio
+          path: dist/BrollStudio

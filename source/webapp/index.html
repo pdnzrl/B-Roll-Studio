@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>B-Roll Studio</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div><div class="orb orb4"></div><div class="grid-overlay"></div></div>
+
+  <!-- TELA 1: verificação de dependências -->
+  <section id="screen-deps" class="screen active">
+    <div class="glass card card-wide center">
+      <div class="brand"><img id="logo" alt="" /><h1>B-Roll Studio <span id="ver1" class="muted"></span></h1></div>
+      <h2>Verificando dependências</h2>
+      <p id="dep-status" class="muted">Analisando o ambiente…</p>
+      <div class="progress indeterminate" id="dep-progress"><div></div></div>
+      <div id="dep-list" class="dep-list"></div>
+      <div id="dep-actions" class="actions"></div>
+      <div id="dep-log" class="log"></div>
+      <div class="row spread footer"><span class="muted small" id="build1"></span><span class="credit" id="credit1"></span></div>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section id="screen-home" class="screen">
+    <header class="glass topbar">
+      <div class="brand"><img id="logo2" alt="" /><strong>B-Roll Studio</strong><span class="muted small" id="ver2"></span></div>
+      <div class="credit" id="credit2"></div>
+    </header>
+
+    <nav class="tabs glass" id="tabs">
+      <button class="tab active" data-tab="search"><span class="ico">🔍</span> Busca específica</button>
+      <button class="tab" data-tab="full"><span class="ico">📋</span> Busca completa</button>
+      <button class="tab" data-tab="settings"><span class="ico">⚙️</span> Ajustes</button>
+    </nav>
+
+    <main class="content">
+      <!-- ============ BUSCA ESPECÍFICA ============ -->
+      <div class="panel active" id="tab-search">
+        <div class="glass card">
+          <h2>Busca específica</h2>
+          <p class="muted">Digite o que procurar e baixe b-roll automaticamente.</p>
+
+          <label class="field"><span>O que buscar</span>
+            <input id="q" placeholder="Ex.: cidade à noite, natureza, pessoas…" />
+            <small>Termo buscado. Enter busca.</small></label>
+
+          <!-- tipo de mídia -->
+          <div class="opt">
+            <div class="opt-title">Tipo de mídia</div>
+            <div class="seg" data-group="media" id="media">
+              <button class="choice active" data-value="video"><span class="mark"></span> Vídeo</button>
+              <button class="choice" data-value="imagem"><span class="mark"></span> Imagem</button>
+              <button class="choice" data-value="ambos"><span class="mark"></span> Ambos</button>
+              <button class="choice" data-value="auto"><span class="mark"></span> Automático</button>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <!-- quantidade -->
+            <label class="field"><span>Quantidade</span><input id="qty" type="number" min="1" max="50" value="3" /><small>Quantos arquivos baixar por item.</small></label>
+            <!-- idioma dos termos -->
+            <label class="field"><span>Idioma dos termos</span>
+              <select id="lang"><option value="same" selected>Mesmo do input</option><option value="en">Inglês</option></select>
+              <small>Mesmo idioma do seu texto. Se não encontrar, expande para outras línguas sobre o mesmo tema.</small></label>
+          </div>
+
+          <!-- resolução das imagens -->
+          <div class="opt"><div class="opt-title">Resolução das imagens</div>
+            <div class="seg single"><button class="choice active locked"><span class="mark"></span> Máxima disponível</button></div>
+            <small class="muted">Imagens são baixadas sempre na qualidade máxima (praticamente não pesam).</small></div>
+
+          <!-- opções só quando contém vídeo -->
+          <div id="video-opts">
+            <div class="opt"><div class="opt-title">Resolução do vídeo</div>
+              <div class="seg" data-group="height" id="height">
+                <button class="choice" data-value="540"><span class="mark"></span> 540p</button>
+                <button class="choice" data-value="720"><span class="mark"></span> 720p</button>
+                <button class="choice active" data-value="1080"><span class="mark"></span> 1080p</button>
+                <button class="choice" data-value="max"><span class="mark"></span> Qualidade máxima</button>
+              </div></div>
+            <div class="opt"><div class="opt-title">Duração máxima dos vídeos</div>
+              <div class="seg" data-group="duration" id="duration">
+                <button class="choice" data-value="180"><span class="mark"></span> 3 minutos</button>
+                <button class="choice" data-value="300"><span class="mark"></span> 5 minutos</button>
+                <button class="choice active" data-value="600"><span class="mark"></span> 10 minutos</button>
+                <button class="choice" data-value="none"><span class="mark"></span> Sem limite</button>
+              </div></div>
+          </div>
+
+          <!-- caminho -->
+          <label class="field"><span>Caminho de download</span>
+            <div class="row"><input id="out" /><button class="btn ghost" onclick="pickFolder('out')">…</button></div>
+            <small>Onde salvar as mídias.</small></label>
+
+          <!-- usar IA -->
+          <div class="opt"><div class="opt-title">Usar modelo de IA</div>
+            <label class="switch"><input type="checkbox" id="aiExpand" checked /> <span>Expandir termos com a IA conectada</span>
+              <small>Se não encontrar, expande para vídeos/imagens de outras línguas sobre o mesmo tema.</small></label>
+            <div class="ai-status" id="ai-indicator"><span class="dot"></span><span id="ai-indicator-text">IA: nenhuma chave conectada</span></div></div>
+
+          <div class="actions"><button class="btn primary" id="go-search">✦ Buscar e baixar</button><button class="btn ghost" id="cancel-search">Cancelar</button></div>
+        </div>
+        <div class="glass card"><h3>Registro</h3><div id="log-search" class="log big"></div></div>
+      </div>
+
+      <!-- ============ BUSCA COMPLETA ============ -->
+      <div class="panel" id="tab-full">
+        <div class="glass card">
+          <h2>Busca completa</h2>
+          <p class="muted">Cole um roteiro/texto; a IA conectada identifica os itens e baixa o b-roll.</p>
+          <label class="field"><span>Roteiro / texto</span><textarea id="script" rows="7" placeholder="Cole seu roteiro…"></textarea></label>
+
+          <div class="opt"><div class="opt-title">Tipo de mídia</div>
+            <div class="seg" data-group="fmedia" id="fmedia">
+              <button class="choice active" data-value="auto"><span class="mark"></span> Automático</button>
+              <button class="choice" data-value="video"><span class="mark"></span> Vídeo</button>
+              <button class="choice" data-value="imagem"><span class="mark"></span> Imagem</button>
+              <button class="choice" data-value="ambos"><span class="mark"></span> Ambos</button>
+            </div></div>
+
+          <div class="grid2">
+            <label class="field"><span>Quantidade por item</span><input id="fqty" type="number" min="1" max="10" value="2" /></label>
+            <label class="field"><span>Caminho de download</span><div class="row"><input id="fout" /><button class="btn ghost" onclick="pickFolder('fout')">…</button></div></label>
+          </div>
+
+          <div class="opt"><div class="opt-title">Resolução do vídeo</div>
+            <div class="seg" data-group="fheight" id="fheight">
+              <button class="choice" data-value="540"><span class="mark"></span> 540p</button>
+              <button class="choice" data-value="720"><span class="mark"></span> 720p</button>
+              <button class="choice active" data-value="1080"><span class="mark"></span> 1080p</button>
+              <button class="choice" data-value="max"><span class="mark"></span> Qualidade máxima</button>
+            </div></div>
+          <div class="opt"><div class="opt-title">Duração máxima dos vídeos</div>
+            <div class="seg" data-group="fduration" id="fduration">
+              <button class="choice" data-value="180"><span class="mark"></span> 3 minutos</button>
+              <button class="choice" data-value="300"><span class="mark"></span> 5 minutos</button>
+              <button class="choice active" data-value="600"><span class="mark"></span> 10 minutos</button>
+              <button class="choice" data-value="none"><span class="mark"></span> Sem limite</button>
+            </div></div>
+
+          <div class="opt"><div class="opt-title">Usar modelo de IA</div>
+            <div class="ai-status" id="ai-indicator2"><span class="dot"></span><span id="ai-indicator2-text">IA: nenhuma chave conectada</span></div></div>
+
+          <div class="actions"><button class="btn primary" id="go-full">✦ Processar com IA</button><button class="btn ghost" id="cancel-full">Cancelar</button></div>
+        </div>
+        <div class="glass card"><h3>Registro</h3><div id="log-full" class="log big"></div></div>
+      </div>
+
+      <!-- ============ AJUSTES ============ -->
+      <div class="panel" id="tab-settings">
+        <div class="glass card">
+          <h2>Chave de API da sua IA</h2>
+          <p class="muted">Cole a chave. Provedor e modelo são identificados automaticamente (ao vivo).</p>
+          <label class="field"><span>Chave</span><div class="row"><input id="key" type="password" placeholder="sk-… ou AIza…" /><button class="btn ghost" id="detect">Detectar</button></div></label>
+          <div class="glass inner ai-card" id="ai-card"><img id="ai-icon" class="ai-icon" alt="" /><div><div id="ai-provider" class="strong">Provedor: —</div><div id="ai-model" class="muted">Modelo: —</div></div><span id="ai-status" class="badge"></span></div>
+          <small class="muted">Testar conexão faz uma chamada mínima e não derruba o app.</small>
+          <div class="actions"><button class="btn primary" id="test">Testar conexão</button></div>
+        </div>
+
+        <div class="glass card">
+          <h2>Saída e vídeo</h2>
+          <label class="field"><span>Caminho de download padrão</span><div class="row"><input id="setOut" /><button class="btn ghost" id="pickSetOut">Selecionar…</button></div></label>
+          <div class="grid2">
+            <label class="field"><span>Resolução do vídeo</span><select id="setHeight"><option value="540">540p</option><option value="720">720p</option><option value="1080" selected>1080p</option><option value="max">Qualidade máxima</option></select></label>
+            <label class="field"><span>Duração máxima</span><select id="setDuration"><option value="180">3 minutos</option><option value="300">5 minutos</option><option value="600" selected>10 minutos</option><option value="none">Sem limite</option></select></label>
+          </div>
+          <label class="switch"><input type="checkbox" id="setAiExpand" checked /> <span>Expandir termos com IA</span><small>Expande para outras línguas se não encontrar.</small></label>
+          <label class="switch"><input type="checkbox" id="setOpenDone" /> <span>Abrir pasta ao concluir</span></label>
+          <label class="switch"><input type="checkbox" id="setNotify" checked /> <span>Notificar ao concluir</span></label>
+          <label class="field"><span>Idioma da interface</span><select id="setLang"><option value="pt">pt</option><option value="en">en</option><option value="es">es</option></select></label>
+          <div class="actions"><button class="btn primary" id="saveSettings">Salvar ajustes</button></div>
+        </div>
+
+        <div class="glass card">
+          <h2>Dependências do sistema</h2><p class="muted small">FFmpeg, Deno/Node, yt-dlp, ddgs.</p>
+          <div id="dep-status2" class="muted small">…</div><div class="actions"><button class="btn ghost" id="recheck">Verificar / instalar</button></div>
+        </div>
+
+        <div class="glass card accent"><strong>B-Roll Studio</strong><div class="credit big" id="credit3"></div><div class="muted small" id="channel"></div><div class="muted small" id="build3"></div></div>
+      </div>
+    </main>
+
+    <footer class="glass statusbar"><span id="ai-badge" class="muted">IA: nenhuma chave conectada</span><span id="version-foot"></span></footer>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

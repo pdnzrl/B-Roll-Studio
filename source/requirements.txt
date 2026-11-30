@@ -1,0 +1,6 @@
+﻿yt-dlp[default]>=2026.11.23
+yt-dlp-ejs>=0.8.0
+ddgs>=9.16.1
+Pillow>=13.0.0
+pypdf>=7.2.0
+pywebview>=6.2

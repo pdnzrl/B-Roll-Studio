@@ -1,0 +1,21 @@
+﻿# build artifacts (o app pronto fica em app/BrollStudio e NAO e ignorado)
+build/
+dist/
+distweb/
+buildweb/
+distcheck/
+distdbg/
+distf/
+distc2/
+buildc2/
+buildcheck/
+buildf/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+*.tmp
+.env
+*.pyc
