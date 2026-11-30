@@ -3,7 +3,7 @@
 App open source. .exe + _internal em pp/BrollStudio. Codigo em source/.
 
 ## Usar
-Baixe pp/BrollStudio (exe + _internal) e rode BrollStudio.exe.
+Baixe o app/BrollStudio (exe + _internal) e rode BrollStudio.exe.
 Releases: veja aba Releases. Requer Windows + WebView2. versao 0.2.0 beta.
 
 ## Build (source)
